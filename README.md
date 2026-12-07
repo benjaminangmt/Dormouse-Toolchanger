@@ -27,9 +27,10 @@ An auxiliary, dockable bowden hotend for RatRig V-Core 3.1-style CoreXY printers
 | Path | What it is |
 |---|---|
 | `stl/` | The parts to print, in print orientation |
-| `dormouse_fit_coupon.*` | Fit coupon for tuning the pin holes (see [below](#tuning-the-pin-coupling-fit-coupon)) |
+| [`stl/Hole Calibration coupon/`](stl/Hole%20Calibration%20coupon/) | Fit coupon for tuning the pin holes, with its source files (see [below](#tuning-the-pin-coupling-fit-coupon)) |
+| `Dromouse.skp` | The original SketchUp model of every part, for anyone who wants to modify the design |
 | `klipper_release/` | Klipper config and documentation (see [Klipper setup](#klipper-setup)) |
-| `assembly/` | The whole assembly: an OBJ export (2020 and 3030 versions, plus the parts in print orientation), the parts as STLs in their assembled position (`parts_2020/`, `parts_3030/`), and the Fusion render scene |
+| `assembly/` | The whole assembly: `dormouse_assembly.obj` (2020 and 3030 versions, plus the parts in print orientation), the parts as STLs in their assembled position (`parts_2020/`, `parts_3030/`), and the Fusion render scene |
 | `docs/images/` | Renders and photos used in this README |
 
 ## What you need
@@ -71,7 +72,7 @@ Any head type works in every position. I used socket head cap screws for all M3 
 
 The carriage mounts using the RatRig toolhead's existing 4010 hotend fan. Remove the fan, fit it into the carriage, and screw the assembly back where the fan was. No extra fan is needed.
 
-Not included: the RatRig V-Core 3.1 toolhead and toolhead plate. Get those from RatRig.
+The Rat Rig toolhead itself (Rat Rig Toolhead V1.0 and its toolhead plate) isn't part of the Dormouse build: print or buy it as usual from [Rat Rig](https://wiki.ratrig.com/products/v-core-3-1/rat-rig-toolhead-v1-0). The assembly files and the SketchUp model include it, in places modified, for reference (see [Licence](#licence)).
 
 **Extruder, board and wiring are up to you.** Any extruder set up as a bowden will work; mine is a repurposed Ender-3-style bowden extruder mounted on the frame. The TZ E3 2.0 comes with its heater and thermistor: wire them, the extruder motor, the 3010 fan and (optionally) a filament sensor to your board like any other extruder, and put the pin names into the Klipper config.
 
@@ -80,7 +81,7 @@ Not included: the RatRig V-Core 3.1 toolhead and toolhead plate. Get those from 
 
 ## Printing the parts
 
-All STLs in `stl/` are already in their print orientation. Print one of each, with only one dock: 2020 *or* 3030.
+All STLs directly in `stl/` are already in their print orientation. Print one of each, with only one dock: 2020 *or* 3030. The fit coupon is in its own subfolder (next section).
 
 | File | Size (mm) | Coupling holes | Notes |
 |---|---|---|---|
@@ -118,7 +119,7 @@ There are two kinds of hole:
 
 ### 1. Print the coupon
 
-File: `dormouse_fit_coupon.stl`, 96 × 40 × 10 mm.
+File: [`stl/Hole Calibration coupon/dormouse_fit_coupon.stl`](stl/Hole%20Calibration%20coupon/dormouse_fit_coupon.stl), 96 × 40 × 10 mm.
 
 - Print it **flat, labels facing up**. Don't rotate it: the holes should be vertical, like the holes in the real parts.
 - Set **X-Y hole compensation to 0** for the coupon. It measures your printer as-is, so any existing compensation would give a wrong reading.
@@ -158,6 +159,8 @@ Both rows usually agree, since they come from the same printer. If they don't, s
 - **Cura**: *Hole Horizontal Expansion* works on closed holes of any shape. Set *Hole Horizontal Expansion Max Diameter* above 5 mm so the pin holes are included. Not tested with the Dormouse; check whether your Cura version applies the value per side.
 
 ### Coupon source files
+
+All in [`stl/Hole Calibration coupon/`](stl/Hole%20Calibration%20coupon/):
 
 | File | What it is |
 |---|---|
@@ -260,7 +263,11 @@ This project, CAD and Klipper config alike, is licensed under [CC BY-NC-SA 4.0](
 
 Note that the non-commercial clause makes this "open, non-commercial" rather than open source in the OSI sense.
 
+### Rat Rig attribution
+
+This project includes or modifies files from the [Rat Rig Toolhead V1.0](https://wiki.ratrig.com/products/v-core-3-1/rat-rig-toolhead-v1-0) by **Rat Rig, Lda.**, available in the [RatRig-PrintedParts](https://github.com/Rat-Rig/RatRig-PrintedParts) repository. Licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.
+
 ## Credits
 
 - Filament load/unload macro flow inspired by the Orbiter filament sensor macros.
-- Designed around the RatRig V-Core 3.1 toolhead. RatRig parts are not included; get them from RatRig.
+- Designed around the Rat Rig Toolhead V1.0 by Rat Rig, Lda. (see [Licence](#licence)).

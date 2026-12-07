@@ -38,4 +38,8 @@ Notices:
 Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
 Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-RatRig parts are not part of this work and are not redistributed here.
+Third-party material:
+  This project includes or modifies files from the Rat Rig Toolhead V1.0
+  by Rat Rig, Lda., available in the RatRig-PrintedParts repository
+  (https://github.com/Rat-Rig/RatRig-PrintedParts), licensed under
+  CC BY-NC-SA 4.0.
