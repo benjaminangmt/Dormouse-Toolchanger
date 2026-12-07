@@ -1,14 +1,47 @@
 # Dormouse
 
-An auxiliary, dockable bowden hotend for RatRig V-Core 3.1-style CoreXY printers running Klipper. The main toolhead picks the Dormouse up from a dock, prints with it, and parks it again. Its extruder, heater and fan run from any Klipper-supported board, typically a small second MCU.
+## A note from me
 
-> **Status: v0.1, working but not polished.** It runs on my printer. Some settings are still untuned, and parts of the documentation are incomplete. See [Known limitations](#known-limitations).
+<p align="center">
+  <img src="docs/images/photos/dormouse_deployed.jpg" width="85%" alt="Dormouse picked up by the main toolhead">
+</p>
+<p align="center"><em>Left: parked in the dock. Right: picked up by the main toolhead.</em></p>
+
+<!-- Your note to the reader goes here. Replace the placeholder line below. Anything inside these comment markers is not shown on GitHub. -->
+For awhile now I've wanted to equip my printers with a second extruder for support material. The current offerings require too much of a change, and my current toolhead is excellent as it is. the Dormouse is a different kind of tool changer, and Aux hotend if you will. It adds minimal weight to the main tool, allowing you to keep all the performance of the base printer, and only picks up the aux tool when needed. the bowden set up allows a simple but robust mounting system. 
+
+My intital target was to do support material reliably, but it turned out robust enough as a general toolchanger. with some modifications to the dock you can mount multiple aux tools ala INDX, but that hasnt been fleshed out yet. The Dormouse will technically fit on any printer that uses a 4010 fan for its hotend, its carriage is easily moddable and will work as long as you keep the pin and magnet positions. my own printers use the ratrig toolhead, but use 2040 extrusion. Ive included a dock for 3030 extrusion though i cant try it out myself. 
+
+The actual design and testing was done by myself (a human) but i have dependent extensively on claude to collate this repo. I have included .md files that you can feed to claude to summarise the whole project and help you get started. Feel free to reach out with any questions. 
+
+
+## What it is
+
+An auxiliary, dockable bowden hotend for Klipper printers with a moving bed, built on a RatRig V-Core 3.1. It mounts on the toolhead's 4010 hotend fan, so it suits almost any toolhead that uses one. The main toolhead picks the Dormouse up from a dock, prints with it, and parks it again. 
+
+> **Status: v0.1, working but not polished.** It runs on my printer. Some settings are still untuned. See [Known limitations](#known-limitations).
 
 <p align="center">
   <img src="docs/images/photos/dormouse_docked.jpg" width="45%" alt="Dormouse parked in its dock beside the main toolhead">
-  <img src="docs/images/photos/dormouse_deployed.jpg" width="45%" alt="Dormouse picked up by the main toolhead">
 </p>
 <p align="center"><em>Left: parked in the dock. Right: picked up by the main toolhead.</em></p>
+
+### Example prints
+
+<p align="center">
+  <img src="docs/images/photos/print_abs_hips_1.jpg" width="19%" alt="ABS part with HIPS support interface, view 1"> 
+  <img src="docs/images/photos/print_abs_hips_2.jpg" width="19%" alt="ABS part with HIPS support interface, view 2"> 
+  <img src="docs/images/photos/print_abs_hips_3.jpg" width="19%" alt="ABS part with HIPS support interface, view 3"> 
+  <img src="docs/images/photos/print_abs_hips_4.jpg" width="19%" alt="ABS part with HIPS support interface, view 4"> 
+  <img src="docs/images/photos/print_abs_hips_5.jpg" width="19%" alt="ABS part with HIPS support interface, view 5">
+</p>
+<p align="center"><em>ABS part (black, main hotend) with a HIPS support interface (white, Dormouse), before the supports are removed.</em></p>
+
+<p align="center">
+  <img src="docs/images/photos/print_alignment_test_1.jpg" height="360" alt="Two-tool alignment test, side view">
+  <img src="docs/images/photos/print_alignment_test_2.jpg" height="360" alt="Two-tool alignment test, alternating layers">
+</p>
+<p align="center"><em>Alignment test: alternating layers from the two tools.</em></p>
 
 ## Contents
 
@@ -50,7 +83,7 @@ An auxiliary, dockable bowden hotend for RatRig V-Core 3.1-style CoreXY printers
 
 | Qty | Part | Used in |
 |---|---|---|
-| 5 | Dowel pin Ø3 × 30 mm (e.g. Misumi MS3-30) | 3 × carriage (toolhead coupling), 2 × dock |
+| 5 | Dowel pin Ø3 × 30 mm (Misumi MS3-30) | 3 × carriage (toolhead coupling), 2 × dock |
 | 8 | Neodymium magnet Ø6 × 4 mm | 3 × carriage, 3 × toolplate, 1 × toolplate attachment, 1 × dock |
 
 **Fasteners**
@@ -250,7 +283,7 @@ Full instructions: [klipper_release/README.md](klipper_release/README.md). Every
 
 - **The Klipper config is a starting point, not plug-and-play.** It's derived from the config on my printer; board, pins and tuning are yours to set and check.
 - **Moving-bed Z printers only** (the bed moves in Z, the toolhead doesn't). Flying-gantry printers such as the Voron 2.4 aren't supported.
-- **Built around the RatRig V-Core 3.1 toolhead.** Other toolheads need their own carriage.
+- **Only tested on the Rat Rig toolhead.** The carriage mounts on the toolhead's 4010 hotend-cooling fan, so almost any toolhead that cools its hotend with a 4010 should be able to use the Dormouse.
 - **The 3030 dock is untested.** I run 2040.
 - **The Dormouse can't reach the whole bed.** Its nozzle offset shifts its usable area (about 45 mm in Y on my printer).
 - **Pressure advance, load/unload temperatures and `rotation_distance` are not yet tuned** on my printer. Don't copy those values from the example.
