@@ -1,0 +1,5 @@
+# Working files, not for release
+# Live config from the reference build (contains the MCU serial ID):
+Klipper/
+# Full-size photo originals; resized copies are in docs/images/photos/:
+Pictures/
