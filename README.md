@@ -1,30 +1,30 @@
 # Dormouse
 
-## A note from me
-
 <p align="center">
   <img src="docs/images/photos/dormouse_deployed.jpg" width="85%" alt="Dormouse picked up by the main toolhead">
 </p>
-<p align="center"><em>Left: parked in the dock. Right: picked up by the main toolhead.</em></p>
 
 <!-- Your note to the reader goes here. Replace the placeholder line below. Anything inside these comment markers is not shown on GitHub. -->
 For awhile now I've wanted to equip my printers with a second extruder for support material. The current offerings require too much of a change, and my current toolhead is excellent as it is. the Dormouse is a different kind of tool changer, and Aux hotend if you will. It adds minimal weight to the main tool, allowing you to keep all the performance of the base printer, and only picks up the aux tool when needed. the bowden set up allows a simple but robust mounting system. 
 
 My intital target was to do support material reliably, but it turned out robust enough as a general toolchanger. with some modifications to the dock you can mount multiple aux tools ala INDX, but that hasnt been fleshed out yet. The Dormouse will technically fit on any printer that uses a 4010 fan for its hotend, its carriage is easily moddable and will work as long as you keep the pin and magnet positions. my own printers use the ratrig toolhead, but use 2040 extrusion. Ive included a dock for 3030 extrusion though i cant try it out myself. 
 
-The actual design and testing was done by myself (a human) but i have dependent extensively on claude to collate this repo. I have included .md files that you can feed to claude to summarise the whole project and help you get started. Feel free to reach out with any questions. 
+The actual design and testing was done by myself (a human) but i have dependent extensively on claude to collate this repo. I have included dormouse_notes.md that you can feed claude to help you get started. Feel free to reach out with any questions. 
+
 
 
 ## What it is
 
 An auxiliary, dockable bowden hotend for Klipper printers with a moving bed, built on a RatRig V-Core 3.1. It mounts on the toolhead's 4010 hotend fan, so it suits almost any toolhead that uses one. The main toolhead picks the Dormouse up from a dock, prints with it, and parks it again. 
 
-> **Status: v0.1, working but not polished.** It runs on my printer. Some settings are still untuned. See [Known limitations](#known-limitations).
+> **Status: v0.1, working but not polished.** It runs on my printer. See [Known limitations](#known-limitations).
+
+> **Using an AI assistant?** Give it [dormouse_notes.md](dormouse_notes.md) (the whole project) and, for the firmware, [klipper_notes.md](klipper_release/klipper_notes.md).
 
 <p align="center">
   <img src="docs/images/photos/dormouse_docked.jpg" width="45%" alt="Dormouse parked in its dock beside the main toolhead">
 </p>
-<p align="center"><em>Left: parked in the dock. Right: picked up by the main toolhead.</em></p>
+<p align="center"><em>parked in the dock.</em></p>
 
 ### Example prints
 
@@ -65,6 +65,7 @@ An auxiliary, dockable bowden hotend for Klipper printers with a moving bed, bui
 | `klipper_release/` | Klipper config and documentation (see [Klipper setup](#klipper-setup)) |
 | `assembly/` | The whole assembly: `dormouse_assembly.obj` (2020 and 3030 versions, plus the parts in print orientation), the parts as STLs in their assembled position (`parts_2020/`, `parts_3030/`), and the Fusion render scene |
 | `docs/images/` | Renders and photos used in this README |
+| [`dormouse_notes.md`](dormouse_notes.md) | The whole project explained in depth (design, assembly, adapting it, troubleshooting), written so you can hand it to an AI assistant and ask it about the project |
 
 ## What you need
 
